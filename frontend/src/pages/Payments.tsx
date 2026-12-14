@@ -53,6 +53,8 @@ export default function Payments() {
     const params = Object.fromEntries(Object.entries({ ...filters, page }).filter(([, v]) => v !== ''))
     setList((await api.get<Paginated<Transaction>>('/transactions', { params })).data)
   }, [filters, page])
+  // Loading transaction data is an external synchronization performed after the request resolves.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void load() }, [load])
 
   // Poll while anything is pending so the UI reflects callback-driven status changes.
